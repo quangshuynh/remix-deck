@@ -13,6 +13,9 @@ npm run dev
 The dev server runs at `http://localhost:5173/remix-deck/` (it redirects from `/`), which
 matches how it is served in production.
 
+Run `npm test` on Node.js 22.18+ to check WAV encoding with synthetic samples.
+These tests need no audio files or playback device.
+
 The backend is optional and lives in [`backend/`](backend/README.md). Without it the Stems
 panel reports "Backend offline" and everything else works normally.
 
