@@ -22,7 +22,10 @@ export function computePeaks(buffer: AudioBuffer, buckets: number): PeakData {
 
   for (let i = 0; i < count; i++) {
     const start = Math.floor(i * framesPerBucket)
-    const end = Math.min(frames, Math.floor((i + 1) * framesPerBucket))
+    // A narrow bucket still displays one frame. End the last bucket at the
+    // exact frame count even if the floating-point product rounds down.
+    const boundary = i + 1 === count ? frames : Math.floor((i + 1) * framesPerBucket)
+    const end = Math.min(frames, Math.max(start + 1, boundary))
 
     let min = 0
     let max = 0
